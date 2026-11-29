@@ -32,3 +32,8 @@ TEST(test_heap_insert, max_insert) {
 	r = h.peek();
 	EXPECT_EQ(min, r);
 };
+
+TEST(test_heap_pop, empty_pop) {
+	Heap h = Heap();
+	EXPECT_THROW(h.pop(), std::out_of_range);
+}

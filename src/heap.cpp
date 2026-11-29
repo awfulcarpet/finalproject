@@ -42,7 +42,9 @@ void Heap::insert(int item) {
 }
 
 int Heap::pop() {
-	arr[0] = arr[size - 1];
+	if (size <= 0)
+		throw std::out_of_range("no items in heap");
+	// arr[0] = arr[size - 1];
 	return 0;
 }
 
