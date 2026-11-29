@@ -1,4 +1,5 @@
 #include <stdexcept>
+#include <iostream>
 #include <heap.hpp>
 
 using namespace std;
@@ -38,14 +39,52 @@ void Heap::insert(int item) {
 		int tmp = arr[parent(i)];
 		arr[parent(i)] = arr[i];
 		arr[i] = tmp;
+		i = parent(i);
 	}
 }
 
 int Heap::pop() {
 	if (size <= 0)
 		throw std::out_of_range("no items in heap");
-	// arr[0] = arr[size - 1];
-	return 0;
+
+	int tmp = arr[0];
+	size--;
+
+	if (size == 0) {
+		return tmp;
+	}
+
+	arr[0] = arr[size];
+
+	minheapify(0);
+
+	return tmp;
+}
+
+void Heap::minheapify(int i) {
+	int l = left(i);
+	int r = right(i);
+
+	int s = i;
+
+	if (l < size && arr[l] < arr[s])
+		s = l;
+	if (r < size && arr[r] < arr[s])
+		s = r;
+
+	if (s != i) {
+		int tmp = arr[i];
+		arr[i] = arr[s];
+		arr[s] = tmp;
+		minheapify(s);
+	}
+}
+
+void Heap::print() {
+	for (int i = 0; i < size; i++) {
+		cout << arr[i] << " ";
+	}
+	cout << endl;
 }
 
 void Heap::doubleArray() {

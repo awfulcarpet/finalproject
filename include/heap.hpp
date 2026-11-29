@@ -8,13 +8,14 @@ public:
 	int peek();
 	void insert(int item);
 	int pop();
+	void print();
     ~Heap();
 
 private:
 	int parent(int i);
 	int left(int i);
 	int right(int i);
-	void minheapify(int key);
+	void minheapify(int i);
 	void doubleArray();
 	int *arr;
 	int size;
