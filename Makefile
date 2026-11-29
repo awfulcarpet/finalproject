@@ -4,12 +4,16 @@
 WARNINGS = -Werror -Wall -Wextra -Wpedantic
 CXXFLAGS = -std=c++23 $(WARNINGS)
 LDLIBS = 
+INCLUDES = -I./include/
 TESTLDLIBS = -lgtest
 
 NAME = final
 OUTDIR = .build
-OBJ := $(wildcard src/*.cpp)
-TESTS := $(wildcard tests/*.cpp)
+OBJ := \
+	$(OUTDIR)/heap.o
+TESTS := \
+	$(OUTDIR)/tests/main.o \
+	$(OUTDIR)/tests/test_heap.o
 
 all: $(NAME)
 
@@ -18,17 +22,17 @@ run: $(NAME)
 
 $(OUTDIR)/%.o: src/%.cpp
 	@mkdir -p $(OUTDIR)
-	$(CXX) -c $(CXXFLAGS) -o $@ $<
+	$(CXX) -c $(CXXFLAGS) -o $@ $< $(INCLUDES)
 
 $(OUTDIR)/tests/%.o: tests/%.cpp
 	@mkdir -p $(OUTDIR)/tests
-	$(CXX) -c $(CXXFLAGS) -o $@ $<
+	$(CXX) -c $(CXXFLAGS) -o $@ $< $(INCLUDES)
 
 $(NAME): $(OBJ)
 	$(CXX) -o ./$@ $^ $(LDLIBS)
 	strip ./$@
 
-test: $(TESTS)
+test: $(TESTS) $(OBJ)
 	$(CXX) -o ./$@ $^ $(LDLIBS) $(TESTLDLIBS)
 	strip ./$@
 
