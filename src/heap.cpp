@@ -9,12 +9,44 @@ Heap::~Heap() {
 	delete arr;
 };
 
-int Heap::get_size() {
-	return size;
+int Heap::parent(int i) {
+	return (i - 1) / 2;
+}
+
+int Heap::left(int i) {
+	return i * 2 + 1;
+}
+int Heap::right(int i) {
+	return i * 2 + 2;
 }
 
 int Heap::peek() {
 	if (size <= 0)
 		throw std::out_of_range("no items in heap");
 	return arr[0];
+}
+
+void Heap::insert(int item) {
+	if (size > cap) {
+		doubleArray();
+	}
+
+	arr[size++] = item;
+
+	int i = size - 1;
+	while (i != 0 && arr[parent(i)] > arr[i]) {
+		int tmp = arr[parent(i)];
+		arr[parent(i)] = arr[i];
+		arr[i] = tmp;
+	}
+}
+
+void Heap::doubleArray() {
+	int *new_arr = new int[cap * 2];
+	for (int i = 0; i < cap; i++) {
+		new_arr[i] = arr[i];
+	}
+
+	arr = new_arr;
+	cap = cap * 2;
 }
