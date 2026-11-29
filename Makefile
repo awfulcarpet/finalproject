@@ -2,7 +2,7 @@
 .SUFFIXES:
 
 WARNINGS = -Werror -Wall -Wextra -Wpedantic
-CXXFLAGS = -std=c++23 $(WARNINGS)
+CXXFLAGS = -std=c++23 $(WARNINGS) -ggdb
 LDLIBS = 
 INCLUDES = -I./include/
 TESTLDLIBS = -lgtest
@@ -12,11 +12,13 @@ OUTDIR = .build
 OBJ := \
 	$(OUTDIR)/heap.o \
 	$(OUTDIR)/priorityqueue.o \
+	$(OUTDIR)/bst.o \
 
 TESTS := \
 	$(OUTDIR)/tests/main.o \
 	$(OUTDIR)/tests/test_heap.o \
 	$(OUTDIR)/tests/test_priorityqueue.o \
+	$(OUTDIR)/tests/test_bst.o \
 
 all: $(NAME)
 
@@ -41,6 +43,9 @@ test: $(TESTS) $(OBJ)
 
 run_tests: test
 	./$<
+
+valgrind_tests: test
+	valgrind --leak-check=full ./test
 
 clean:
 	rm -rf $(OUTDIR) $(NAME) test

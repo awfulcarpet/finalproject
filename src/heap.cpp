@@ -97,6 +97,7 @@ void Heap::doubleArray() {
 		new_arr[i] = arr[i];
 	}
 
+	delete arr;
 	arr = new_arr;
 	cap = cap * 2;
 }

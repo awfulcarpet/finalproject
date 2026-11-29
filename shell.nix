@@ -8,5 +8,6 @@ pkgs.mkShell {
     gnumake
     gcc
     gtest
+	valgrind
   ];
 }
