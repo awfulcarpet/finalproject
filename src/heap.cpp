@@ -27,7 +27,7 @@ int Heap::peek() {
 }
 
 void Heap::insert(int item) {
-	if (size > cap) {
+	if (size >= cap) {
 		doubleArray();
 	}
 
@@ -39,6 +39,11 @@ void Heap::insert(int item) {
 		arr[parent(i)] = arr[i];
 		arr[i] = tmp;
 	}
+}
+
+int Heap::pop() {
+	arr[0] = arr[size - 1];
+	return 0;
 }
 
 void Heap::doubleArray() {

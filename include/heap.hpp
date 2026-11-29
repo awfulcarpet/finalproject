@@ -7,6 +7,7 @@ public:
 	}
 	int peek();
 	void insert(int item);
+	int pop();
     ~Heap();
 
 private:
