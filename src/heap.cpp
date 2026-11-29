@@ -80,6 +80,10 @@ void Heap::minheapify(int i) {
 	}
 }
 
+int Heap::get_size() {
+	return size;
+}
+
 void Heap::print() {
 	for (int i = 0; i < size; i++) {
 		cout << arr[i] << " ";

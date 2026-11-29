@@ -10,10 +10,13 @@ TESTLDLIBS = -lgtest
 NAME = final
 OUTDIR = .build
 OBJ := \
-	$(OUTDIR)/heap.o
+	$(OUTDIR)/heap.o \
+	$(OUTDIR)/priorityqueue.o \
+
 TESTS := \
 	$(OUTDIR)/tests/main.o \
-	$(OUTDIR)/tests/test_heap.o
+	$(OUTDIR)/tests/test_heap.o \
+	$(OUTDIR)/tests/test_priorityqueue.o \
 
 all: $(NAME)
 

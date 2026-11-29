@@ -1,8 +1,11 @@
-class PriorityQueue {            // min-priority queue of ints
+#include <heap.hpp>
+class PriorityQueue : public Heap {            // min-priority queue of ints
 public:
     void insert(int key);
-    int  peekMin() const;
+    int  peekMin();
     int  extractMin();
-    int  size() const;
-    ~PriorityQueue();
+    int  size();
+    // ~PriorityQueue(); // This is not required as the deconstructor for heap is automatically called
+private:
+	Heap heap;
 };

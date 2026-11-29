@@ -8,6 +8,7 @@ public:
 	int peek();
 	void insert(int item);
 	int pop();
+	int get_size();
 	void print();
     ~Heap();
 
