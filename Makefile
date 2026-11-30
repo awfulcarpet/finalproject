@@ -44,9 +44,7 @@ $(NAME): $(OBJ)
 test: $(TESTS) $(OBJ)
 	$(CXX) -o ./$@ $^ $(LDLIBS) $(TESTLDLIBS)
 	strip ./$@
-
-run_tests: test
-	./$<
+	./test
 
 valgrind_tests: test
 	valgrind --leak-check=full ./test
