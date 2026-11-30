@@ -38,3 +38,25 @@ bool OrderedSet::remove(int key) {
 void OrderedSet::inOrder(void (*visit)(int)) const {
 	bst.inOrder(visit);
 }
+
+int OrderedSet::min() const {
+	Node *n = bst.getHead();
+	if (n == nullptr)
+		throw out_of_range("no elements in ordered set");
+
+	while (n->left != nullptr)
+		n = n->left;
+
+	return n->val;
+}
+
+int OrderedSet::max() const {
+	Node *n = bst.getHead();
+	if (n == nullptr)
+		throw out_of_range("no elements in ordered set");
+
+	while (n->right != nullptr)
+		n = n->right;
+
+	return n->val;
+}

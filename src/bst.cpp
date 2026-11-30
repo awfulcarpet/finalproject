@@ -142,3 +142,7 @@ void inOrderHelper(Node *n, void (*visit)(int)) {
 void BST::inOrder(void (*visit)(int)) const {
 	inOrderHelper(head, visit);
 }
+
+Node *BST::getHead() const {
+	return head;
+}

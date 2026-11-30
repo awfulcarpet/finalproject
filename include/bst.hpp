@@ -22,6 +22,7 @@ public:
 	Node* getNode(int val) const;
 	int size() const;
 	void inOrder(void (*visit)(int)) const;
+	Node* getHead() const;
 private:
 	int _size;
 	Node *head;

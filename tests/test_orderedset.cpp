@@ -88,3 +88,35 @@ TEST(test_orderedset_inorder, print) {
 	string exp = "1\n2\n3\n4\n5\n6\n";
 	EXPECT_EQ(output, exp);
 }
+
+TEST(test_orderedset_min, empty) {
+	OrderedSet s = OrderedSet();
+	EXPECT_THROW(s.min(), out_of_range);
+}
+
+TEST(test_orderedset_min, multiple) {
+	OrderedSet s = OrderedSet();
+	s.insert(2);
+	s.insert(1);
+	s.insert(3);
+	s.insert(5);
+	s.insert(6);
+	s.insert(4);
+	EXPECT_EQ(s.min(), 1);
+}
+
+TEST(test_orderedset_max, empty) {
+	OrderedSet s = OrderedSet();
+	EXPECT_THROW(s.max(), out_of_range);
+}
+
+TEST(test_orderedset_max, multiple) {
+	OrderedSet s = OrderedSet();
+	s.insert(2);
+	s.insert(1);
+	s.insert(3);
+	s.insert(5);
+	s.insert(6);
+	s.insert(4);
+	EXPECT_EQ(s.max(), 6);
+}
