@@ -14,6 +14,7 @@ OBJ := \
 	$(OUTDIR)/priorityqueue.o \
 	$(OUTDIR)/bst.o \
 	$(OUTDIR)/orderedset.o \
+	$(OUTDIR)/pq_on_bst.o \
 
 TESTS := \
 	$(OUTDIR)/tests/main.o \
@@ -21,6 +22,7 @@ TESTS := \
 	$(OUTDIR)/tests/test_priorityqueue.o \
 	$(OUTDIR)/tests/test_bst.o \
 	$(OUTDIR)/tests/test_orderedset.o \
+	$(OUTDIR)/tests/test_priorityqueuebst.o \
 
 all: $(NAME)
 

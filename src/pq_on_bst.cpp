@@ -1,0 +1,33 @@
+#include <stdexcept>
+#include <iostream>
+#include <pq_on_bst.hpp>
+
+using namespace std;
+
+void PQOnBST::insert(int key) {
+	if (bst.getNode(key) != nullptr)
+		return;
+
+	bst.insert(key);
+}
+
+int PQOnBST::peekMin() const {
+	if (size() <= 0)
+		throw out_of_range("no items in BST priorityqueue");
+	const Node *n = bst.getHead();
+	while (n->left != nullptr)
+		n = n->left;
+	return n->val;
+}
+
+int PQOnBST::extractMin() {
+	if (size() <= 0)
+		throw out_of_range("no items in BST priorityqueue");
+	int val = peekMin();
+	bst.remove(val);
+	return val;
+}
+
+int PQOnBST::size() const {
+	return bst.size();
+}
