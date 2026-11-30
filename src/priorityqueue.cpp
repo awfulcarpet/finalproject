@@ -8,7 +8,7 @@ void PriorityQueue::insert(int key) {
 	heap.insert(key);
 }
 
-int PriorityQueue::peekMin() {
+int PriorityQueue::peekMin() const {
 	return heap.peek();
 }
 
@@ -16,6 +16,6 @@ int PriorityQueue::extractMin() {
 	return heap.pop();
 }
 
-int PriorityQueue::size() {
+int PriorityQueue::size() const {
 	return heap.get_size();
 }

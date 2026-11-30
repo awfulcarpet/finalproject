@@ -19,8 +19,8 @@ public:
 	~BST();
 	void insert(int val);
 	void remove(int val);
-	Node* getNode(int val);
-	int size();
+	Node* getNode(int val) const;
+	int size() const;
 private:
 	int _size;
 	Node *head;

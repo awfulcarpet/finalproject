@@ -5,11 +5,11 @@ public:
 		cap = 1;
 		arr = new int[1];
 	}
-	int peek();
+	int peek() const;
 	void insert(int item);
 	int pop();
-	int get_size();
-	void print();
+	int get_size() const;
+	void print() const;
     ~Heap();
 
 private:

@@ -21,7 +21,7 @@ int Heap::right(int i) {
 	return i * 2 + 2;
 }
 
-int Heap::peek() {
+int Heap::peek() const {
 	if (size <= 0)
 		throw std::out_of_range("no items in heap");
 	return arr[0];
@@ -80,11 +80,11 @@ void Heap::minheapify(int i) {
 	}
 }
 
-int Heap::get_size() {
+int Heap::get_size() const {
 	return size;
 }
 
-void Heap::print() {
+void Heap::print() const {
 	for (int i = 0; i < size; i++) {
 		cout << arr[i] << " ";
 	}

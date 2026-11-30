@@ -63,7 +63,7 @@ Node *getNodeHelper(Node *n, int val) {
 	return nullptr;
 }
 
-Node *BST::getNode(int val) {
+Node *BST::getNode(int val) const {
 	return getNodeHelper(head, val);
 }
 
@@ -116,6 +116,6 @@ void BST::remove(int val) {
 }
 
 
-int BST::size() {
+int BST::size() const {
 	return _size;
 }
