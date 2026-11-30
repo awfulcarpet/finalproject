@@ -34,3 +34,7 @@ bool OrderedSet::remove(int key) {
 
 	return true;
 }
+
+void OrderedSet::inOrder(void (*visit)(int)) const {
+	bst.inOrder(visit);
+}

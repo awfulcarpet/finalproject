@@ -21,6 +21,7 @@ public:
 	void remove(int val);
 	Node* getNode(int val) const;
 	int size() const;
+	void inOrder(void (*visit)(int)) const;
 private:
 	int _size;
 	Node *head;

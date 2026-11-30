@@ -88,3 +88,21 @@ TEST(test_bst_remove, two_child) {
 	EXPECT_NE(b.getNode(4), nullptr);
 	EXPECT_NE(b.getNode(6), nullptr);
 }
+
+TEST(test_bst_inorder, print) {
+	BST b = BST();
+	b.insert(2);
+	b.insert(1);
+	b.insert(3);
+	b.insert(5);
+	b.insert(6);
+	b.insert(4);
+	auto print = [](int x) -> void {
+		cout << x << endl;
+	};
+    testing::internal::CaptureStdout();
+	b.inOrder(print);
+    string output = testing::internal::GetCapturedStdout();
+	string exp = "1\n2\n3\n4\n5\n6\n";
+	EXPECT_EQ(output, exp);
+}

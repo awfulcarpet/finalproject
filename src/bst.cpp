@@ -129,3 +129,16 @@ void BST::remove(int val) {
 int BST::size() const {
 	return _size;
 }
+
+void inOrderHelper(Node *n, void (*visit)(int)) {
+	if (n == nullptr)
+		return;
+
+	inOrderHelper(n->left, visit);
+	visit(n->val);
+	inOrderHelper(n->right, visit);
+}
+
+void BST::inOrder(void (*visit)(int)) const {
+	inOrderHelper(head, visit);
+}
