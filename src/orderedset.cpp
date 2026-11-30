@@ -16,3 +16,11 @@ bool OrderedSet::insert(int key) {
 	}
 	return true;
 }
+
+bool OrderedSet::contains(int key) const {
+	return bst.getNode(key) != nullptr;
+}
+
+// bool OrderedSet::remove(int key) {
+//
+// }
