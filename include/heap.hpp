@@ -10,6 +10,7 @@ public:
 	int pop();
 	int get_size() const;
 	void print() const;
+	bool contains(int key);
     ~Heap();
 
 private:

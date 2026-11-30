@@ -5,6 +5,8 @@
 using namespace std;
 
 void PriorityQueue::insert(int key) {
+	if (heap.contains(key))
+		return;
 	heap.insert(key);
 }
 

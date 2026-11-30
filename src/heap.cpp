@@ -43,6 +43,14 @@ void Heap::insert(int item) {
 	}
 }
 
+bool Heap::contains(int item) {
+	for (int i = 0; i < size; i++) {
+		if (arr[i] == item)
+			return true;
+	}
+	return false;
+}
+
 int Heap::pop() {
 	if (size <= 0)
 		throw std::out_of_range("no items in heap");
