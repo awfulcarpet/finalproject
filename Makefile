@@ -2,7 +2,7 @@
 .SUFFIXES:
 
 WARNINGS = -Werror -Wall -Wextra -Wpedantic
-CXXFLAGS = -std=c++23 $(WARNINGS) -ggdb
+CXXFLAGS = -std=c++23 $(WARNINGS)
 LDLIBS = 
 INCLUDES = -I./include/
 TESTLDLIBS = -lgtest
@@ -13,12 +13,14 @@ OBJ := \
 	$(OUTDIR)/heap.o \
 	$(OUTDIR)/priorityqueue.o \
 	$(OUTDIR)/bst.o \
+	$(OUTDIR)/orderedset.o \
 
 TESTS := \
 	$(OUTDIR)/tests/main.o \
 	$(OUTDIR)/tests/test_heap.o \
 	$(OUTDIR)/tests/test_priorityqueue.o \
 	$(OUTDIR)/tests/test_bst.o \
+	$(OUTDIR)/tests/test_orderedset.o \
 
 all: $(NAME)
 

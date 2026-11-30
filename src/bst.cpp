@@ -24,7 +24,12 @@ Node * insertHelper(Node *n, Node *i) {
 		return i;
 	}
 
-	if (n->val <= i->val) {
+	if (n->val == i->val) {
+		delete i;
+		throw invalid_argument("item already exists in bst");
+	}
+
+	if (n->val < i->val) {
 		n->right = insertHelper(n->right, i);
 	}
 
@@ -37,13 +42,15 @@ Node * insertHelper(Node *n, Node *i) {
 
 void BST::insert(int key) {
 	Node *n = new Node(key, nullptr, nullptr);
-	_size++;
+
 	if (head == nullptr) {
+		_size++;
 		head = n;
 		return;
 	}
 
 	head = insertHelper(head, n);
+	_size++;
 }
 
 Node *getNodeHelper(Node *n, int val) {
