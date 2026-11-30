@@ -70,3 +70,21 @@ TEST(test_orderedset_remove, doesnt_exist) {
 	EXPECT_EQ(s.remove(1), false);
 	EXPECT_EQ(s.size(), 4);
 }
+
+TEST(test_orderedset_inorder, print) {
+	OrderedSet s = OrderedSet();
+	s.insert(2);
+	s.insert(1);
+	s.insert(3);
+	s.insert(5);
+	s.insert(6);
+	s.insert(4);
+	auto print = [](int x) -> void {
+		cout << x << endl;
+	};
+    testing::internal::CaptureStdout();
+	s.inOrder(print);
+    string output = testing::internal::GetCapturedStdout();
+	string exp = "1\n2\n3\n4\n5\n6\n";
+	EXPECT_EQ(output, exp);
+}
