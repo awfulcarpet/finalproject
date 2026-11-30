@@ -6,12 +6,29 @@
 
 using namespace std;
 
+TEST(test_bst_initial, empty) {
+	BST b = BST();
+	EXPECT_EQ(b.size(), 0);
+	EXPECT_EQ(b.size(), 0);
+	EXPECT_EQ(b.size(), 0);
+	EXPECT_EQ(b.size(), 0);
+	EXPECT_EQ(b.size(), 0);
+}
+
 TEST(test_bst_insert, once) {
 	BST b = BST();
 	b.insert(2);
 
 	Node *node = b.getNode(2);
 	EXPECT_EQ(node->val, 2);
+};
+
+TEST(test_bst_insert, duplicate) {
+	BST b = BST();
+	b.insert(2);
+	Node *node = b.getNode(2);
+	EXPECT_EQ(node->val, 2);
+	EXPECT_THROW(b.insert(2), invalid_argument);
 };
 
 TEST(test_bst_insert, three_items) {
