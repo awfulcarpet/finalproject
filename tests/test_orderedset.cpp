@@ -4,24 +4,31 @@
 
 using namespace std;
 
+TEST(test_orderedset_initial, empty) {
+	OrderedSet s = OrderedSet();
+	EXPECT_EQ(s.size(), 0);
+	EXPECT_EQ(s.size(), 0);
+	EXPECT_EQ(s.size(), 0);
+	EXPECT_EQ(s.size(), 0);
+}
+
 TEST(test_orderedset_insert, one_insert) {
 	OrderedSet s = OrderedSet();
-	s.insert(1);
+	EXPECT_EQ(s.insert(1), true);
 	EXPECT_EQ(s.size(), 1);
 }
 
 TEST(test_orderedset_insert, duplicate_insert) {
 	OrderedSet s = OrderedSet();
-	s.insert(1);
-	bool r = s.insert(1);
-	EXPECT_EQ(r, false);
+	EXPECT_EQ(s.insert(1), true);
+	EXPECT_EQ(s.insert(1), false);
 	EXPECT_EQ(s.size(), 1);
 }
 
 TEST(test_orderedset_insert, two_insert) {
 	OrderedSet s = OrderedSet();
-	s.insert(1);
-	s.insert(3);
+	EXPECT_EQ(s.insert(1), true);
+	EXPECT_EQ(s.insert(3), true);
 	EXPECT_EQ(s.size(), 2);
 }
 
