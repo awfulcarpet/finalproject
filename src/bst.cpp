@@ -67,12 +67,52 @@ Node *BST::getNode(int val) {
 	return getNodeHelper(head, val);
 }
 
+Node *removeNodeHelper(Node *n, int val) {
+	if (n == nullptr) {
+		throw std::invalid_argument("item does not exist");
+		return nullptr;
+	}
+
+	if (n->val == val) {
+		if (n->right == nullptr) {
+			Node *tmp = n->left;
+			delete n;
+			return tmp;
+		}
+		if (n->left == nullptr) {
+			Node *tmp = n->right;
+			delete n;
+			return tmp;
+		}
+
+		Node *s = n->right;
+		while (s->left != nullptr) {
+			s = s->left;
+		}
+		n->val = s->val;
+		n->right = removeNodeHelper(n->right, s->val);
+		return n;
+	}
+
+	if (n->val < val) {
+		n->right = removeNodeHelper(n->right, val);
+		return n;
+	}
+
+	if (n->val > val) {
+		n->left = removeNodeHelper(n->left, val);
+		return n;
+	}
+
+	return n;
+}
+
 void BST::remove(int val) {
 	if (head == nullptr)
 		throw std::out_of_range("no items in BST");
-	_size--;
 
-	(void)val;
+	_size--;
+	head = removeNodeHelper(head, val);
 }
 
 
