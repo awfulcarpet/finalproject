@@ -43,3 +43,30 @@ TEST(test_orderedset_contains, empty) {
 	OrderedSet s = OrderedSet();
 	EXPECT_EQ(s.contains(5), false);
 }
+
+TEST(test_orderedset_remove, empty) {
+	OrderedSet s = OrderedSet();
+	EXPECT_EQ(s.remove(5), false);
+}
+
+TEST(test_orderedset_remove, exists) {
+	OrderedSet s = OrderedSet();
+	s.insert(5);
+	s.insert(3);
+	s.insert(2);
+	s.insert(9);
+	s.insert(10);
+	EXPECT_EQ(s.remove(5), true);
+	EXPECT_EQ(s.size(), 4);
+}
+
+TEST(test_orderedset_remove, doesnt_exist) {
+	OrderedSet s = OrderedSet();
+	s.insert(5);
+	s.insert(3);
+	s.insert(2);
+	s.insert(9);
+	s.insert(10);
+	EXPECT_EQ(s.remove(1), false);
+	EXPECT_EQ(s.size(), 4);
+}

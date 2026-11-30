@@ -40,6 +40,7 @@ Node * insertHelper(Node *n, Node *i) {
 	return n;
 }
 
+// throws invalid_argument if key already exists
 void BST::insert(int key) {
 	Node *n = new Node(key, nullptr, nullptr);
 
@@ -70,6 +71,7 @@ Node *getNodeHelper(Node *n, int val) {
 	return nullptr;
 }
 
+// returns Node * or nullptr if does not exist
 Node *BST::getNode(int val) const {
 	return getNodeHelper(head, val);
 }
@@ -114,6 +116,7 @@ Node *removeNodeHelper(Node *n, int val) {
 	return n;
 }
 
+// throws either out_of_range for empty bst or invalid_argument for nonexistant removal
 void BST::remove(int val) {
 	if (head == nullptr)
 		throw std::out_of_range("no items in BST");
