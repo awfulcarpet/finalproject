@@ -24,7 +24,7 @@ TESTS := \
 	$(OUTDIR)/tests/test_orderedset.o \
 	$(OUTDIR)/tests/test_priorityqueuebst.o \
 
-all: $(NAME)
+all: test
 
 run: $(NAME)
 	./$(NAME)
