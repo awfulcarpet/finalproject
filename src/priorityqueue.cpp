@@ -4,20 +4,20 @@
 
 using namespace std;
 
-void PriorityQueue::insert(int key) {
+void PQOnHeap::insert(int key) {
 	if (heap.contains(key))
 		return;
 	heap.insert(key);
 }
 
-int PriorityQueue::peekMin() const {
+int PQOnHeap::peekMin() const {
 	return heap.peek();
 }
 
-int PriorityQueue::extractMin() {
+int PQOnHeap::extractMin() {
 	return heap.pop();
 }
 
-int PriorityQueue::size() const {
+int PQOnHeap::size() const {
 	return heap.get_size();
 }

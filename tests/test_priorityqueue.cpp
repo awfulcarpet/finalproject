@@ -5,7 +5,7 @@
 using namespace std;
 
 TEST(test_pq_initial, empty) {
-	PriorityQueue q = PriorityQueue();
+	PQOnHeap q = PQOnHeap();
 	EXPECT_EQ(q.size(), 0);
 	EXPECT_EQ(q.size(), 0);
 	EXPECT_EQ(q.size(), 0);
@@ -13,12 +13,12 @@ TEST(test_pq_initial, empty) {
 }
 
 TEST(test_pq_peek, empty) {
-	PriorityQueue q = PriorityQueue();
+	PQOnHeap q = PQOnHeap();
 	EXPECT_THROW(q.peekMin(), std::out_of_range);
 }
 
 TEST(test_pq_insert, many) {
-	PriorityQueue q = PriorityQueue();
+	PQOnHeap q = PQOnHeap();
 	q.insert(3);
 	q.insert(8);
 	q.insert(2);
@@ -27,7 +27,7 @@ TEST(test_pq_insert, many) {
 }
 
 TEST(test_pq_insert, duplicate) {
-	PriorityQueue q = PriorityQueue();
+	PQOnHeap q = PQOnHeap();
 	q.insert(3);
 	q.insert(8);
 	q.insert(2);
@@ -38,7 +38,7 @@ TEST(test_pq_insert, duplicate) {
 }
 
 TEST(test_pq_peek, multiple_items) {
-	PriorityQueue q = PriorityQueue();
+	PQOnHeap q = PQOnHeap();
 	q.insert(3);
 	q.insert(8);
 	q.insert(2);
@@ -48,13 +48,13 @@ TEST(test_pq_peek, multiple_items) {
 }
 
 TEST(test_pq_remove, empty) {
-	PriorityQueue q = PriorityQueue();
+	PQOnHeap q = PQOnHeap();
 	EXPECT_THROW(q.extractMin(), std::out_of_range);
 }
 
 
 TEST(test_pq_all, insert_extract__many) {
-	PriorityQueue q = PriorityQueue();
+	PQOnHeap q = PQOnHeap();
 	int vals[] = { 3, 1, 4, 9, 30, 20 };
 	for (int i = 0; i < 6; i++) {
 		q.insert(vals[i]);
