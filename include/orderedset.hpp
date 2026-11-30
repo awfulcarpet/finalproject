@@ -1,6 +1,7 @@
+#include <base.hpp>
 #include <bst.hpp>
 
-class OrderedSet {               // set of distinct ints, kept in order
+class OrderedSetOnBST : public OrderedSet {               // set of distinct ints, kept in order
 public:
     bool insert(int key);     // false if already present
     bool contains(int key) const;
@@ -9,7 +10,6 @@ public:
     int  max() const;
     void inOrder(void (*visit)(int)) const;
     int  size() const;
-    // ~OrderedSet(); // not needed as the deconstructor for bst is already called by default
 private:
 	BST bst;
 };

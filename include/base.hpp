@@ -9,12 +9,12 @@ public:
 
 class OrderedSet {               // set of distinct ints, kept in order
 public:
-    bool insert(int key);     // false if already present
-    bool contains(int key) const;
-    bool remove(int key);     // false if absent
-    int  min() const;
-    int  max() const;
-    void inOrder(void (*visit)(int)) const;
-    int  size() const;
-    ~OrderedSet();
+    virtual bool insert(int key) = 0;     // false if already present
+    virtual bool contains(int key) const = 0;
+    virtual bool remove(int key) = 0;     // false if absent
+    virtual int  min() const = 0;
+    virtual int  max() const = 0;
+    virtual void inOrder(void (*visit)(int)) const = 0;
+    virtual int  size() const = 0;
+    virtual ~OrderedSet() {};
 };

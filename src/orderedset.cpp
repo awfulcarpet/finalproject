@@ -4,11 +4,11 @@
 
 using namespace std;
 
-int OrderedSet::size() const {
+int OrderedSetOnBST::size() const {
 	return bst.size();
 }
 
-bool OrderedSet::insert(int key) {
+bool OrderedSetOnBST::insert(int key) {
 	try {
 		bst.insert(key);
 	} catch (invalid_argument &e) {
@@ -17,11 +17,11 @@ bool OrderedSet::insert(int key) {
 	return true;
 }
 
-bool OrderedSet::contains(int key) const {
+bool OrderedSetOnBST::contains(int key) const {
 	return bst.getNode(key) != nullptr;
 }
 
-bool OrderedSet::remove(int key) {
+bool OrderedSetOnBST::remove(int key) {
 	if (size() <= 0) {
 		return false;
 	}
@@ -35,11 +35,11 @@ bool OrderedSet::remove(int key) {
 	return true;
 }
 
-void OrderedSet::inOrder(void (*visit)(int)) const {
+void OrderedSetOnBST::inOrder(void (*visit)(int)) const {
 	bst.inOrder(visit);
 }
 
-int OrderedSet::min() const {
+int OrderedSetOnBST::min() const {
 	Node *n = bst.getHead();
 	if (n == nullptr)
 		throw out_of_range("no elements in ordered set");
@@ -50,7 +50,7 @@ int OrderedSet::min() const {
 	return n->val;
 }
 
-int OrderedSet::max() const {
+int OrderedSetOnBST::max() const {
 	Node *n = bst.getHead();
 	if (n == nullptr)
 		throw out_of_range("no elements in ordered set");
