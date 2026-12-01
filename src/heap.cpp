@@ -1,3 +1,4 @@
+#include <cmath>
 #include <stdexcept>
 #include <iostream>
 #include <heap.hpp>
@@ -35,11 +36,24 @@ void Heap::insert(int item) {
 	arr[size++] = item;
 
 	int i = size - 1;
+	int *prev = new int(log(size) + 1);
+	int previ = 0;
 	while (i != 0 && arr[parent(i)] > arr[i]) {
 		int tmp = arr[parent(i)];
 		arr[parent(i)] = arr[i];
 		arr[i] = tmp;
+		prev[previ++] = i;
 		i = parent(i);
+	}
+
+	if (arr[parent(i)] == arr[i] && i != 0) {
+		size--;
+		for (; --previ >= 0; ) {
+			int tmp = arr[prev[previ]];
+			arr[prev[previ]] = arr[i];
+			arr[i] = tmp;
+			i = prev[previ];
+		}
 	}
 }
 

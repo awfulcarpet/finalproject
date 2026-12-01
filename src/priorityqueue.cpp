@@ -5,8 +5,6 @@
 using namespace std;
 
 void PQOnHeap::insert(int key) {
-	if (heap.contains(key))
-		return;
 	heap.insert(key);
 }
 

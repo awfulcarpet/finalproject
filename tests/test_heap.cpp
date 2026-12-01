@@ -18,6 +18,15 @@ TEST(test_heap_insert, empty_insert) {
 	EXPECT_EQ(e, r);
 };
 
+TEST(test_heap_insert, duplicate) {
+	Heap h = Heap();
+
+	h.insert(1);
+	h.insert(1);
+	EXPECT_EQ(h.peek(), 1);
+	EXPECT_EQ(h.get_size(), 1);
+};
+
 TEST(test_heap_insert, one_insert) {
 	Heap h = Heap();
 
