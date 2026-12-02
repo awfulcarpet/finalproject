@@ -1,37 +1,37 @@
 title,items,median time(us)
-OrderedSet Contains-heavy,1000,    30
-OrderedSet Contains-heavy,10000,   870
 OrderedSet Contains-heavy,500,    14
+OrderedSet Contains-heavy,1000,    30
 OrderedSet Contains-heavy,5000,   447
-OrderedSet Random Insert,1000,   138
-OrderedSet Random Insert,10000,  2715
+OrderedSet Contains-heavy,10000,   870
 OrderedSet Random Insert,500,   100
+OrderedSet Random Insert,1000,   138
 OrderedSet Random Insert,5000,  1210
-OrderedSet Sorted Insert,1000,  2202
-OrderedSet Sorted Insert,10000,212294
+OrderedSet Random Insert,10000,  2715
 OrderedSet Sorted Insert,500,   835
+OrderedSet Sorted Insert,1000,  2202
 OrderedSet Sorted Insert,5000, 51234
-PQOnBST mixed insert/extractMin,1000,   112
-PQOnBST mixed insert/extractMin,10000,  2702
+OrderedSet Sorted Insert,10000,212294
 PQOnBST mixed insert/extractMin,500,    89
+PQOnBST mixed insert/extractMin,1000,   112
 PQOnBST mixed insert/extractMin,5000,  1196
-PQOnBST random insert,1000,  1168
-PQOnBST random insert,10000,118642
+PQOnBST mixed insert/extractMin,10000,  2702
 PQOnBST random insert,500,   790
+PQOnBST random insert,1000,  1168
 PQOnBST random insert,5000, 28910
-PQOnBST sorted insert,1000,  2209
-PQOnBST sorted insert,10000,129593
+PQOnBST random insert,10000,118642
 PQOnBST sorted insert,500,   557
+PQOnBST sorted insert,1000,  2209
 PQOnBST sorted insert,5000, 54288
-PQOnHeap mixed insert/extractMin,1000,    96
-PQOnHeap mixed insert/extractMin,10000,   689
+PQOnBST sorted insert,10000,129593
 PQOnHeap mixed insert/extractMin,500,    53
+PQOnHeap mixed insert/extractMin,1000,    96
 PQOnHeap mixed insert/extractMin,5000,   453
-PQOnHeap random insert,1000,    27
-PQOnHeap random insert,10000,   789
+PQOnHeap mixed insert/extractMin,10000,   689
 PQOnHeap random insert,500,    36
+PQOnHeap random insert,1000,    27
 PQOnHeap random insert,5000,   144
-PQOnHeap sorted insert,1000,    29
-PQOnHeap sorted insert,10000,   389
+PQOnHeap random insert,10000,   789
 PQOnHeap sorted insert,500,    28
+PQOnHeap sorted insert,1000,    29
 PQOnHeap sorted insert,5000,   140
+PQOnHeap sorted insert,10000,   389
