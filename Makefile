@@ -26,6 +26,7 @@ TESTS := \
 
 BENCH := \
 		 $(OUTDIR)/bench/benchmark.o \
+		 $(OUTDIR)/bench/orderedset.o \
 		 $(OUTDIR)/bench/main.o \
 
 
@@ -62,6 +63,9 @@ bench: $(OBJ) $(BENCH)
 	$(CXX) -o ./benchmark $^ $(LDLIBS) $(TESTLDLIBS)
 	strip ./benchmark
 	./benchmark
+
+valgrind_bench: bench
+	valgrind --leak-check=full ./benchmark
 
 clean:
 	rm -rf $(OUTDIR) $(NAME) test

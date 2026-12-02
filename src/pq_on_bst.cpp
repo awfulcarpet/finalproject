@@ -8,9 +8,6 @@
 using namespace std;
 
 void PQOnBST::insert(int key) {
-	if (bst.getNode(key) != nullptr)
-		return;
-
 	bst.insert(key);
 }
 

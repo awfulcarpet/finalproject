@@ -24,3 +24,30 @@ int bench(function<void()> f, int timeout) {
 
 	return ret;
 }
+
+double med(int arr[], int len) {
+	sort(arr, arr+len);
+
+	if (len % 2 == 0)
+		return (arr[len / 2] + arr[(len - 1) / 2]) / 2.0;
+
+	return arr[len / 2];
+}
+
+int *generate(int n) {
+	int *input = new int[n];
+	for (int i = 0; i < n; i++) {
+		input[i] = i;
+	}
+
+	srand(time(0));
+	for (int i = 0; i < n * 30; i++) {
+		int i1 = rand() % n;
+		int i2 = rand() % n;
+		int tmp = input[i1];
+		input[i1] = input[i2];
+		input[i2] = tmp;
+	}
+	return input;
+}
+
