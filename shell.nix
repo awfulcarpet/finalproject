@@ -10,5 +10,14 @@ pkgs.mkShell {
     gtest
 	valgrind
 	gf
+    (pkgs.python3.withPackages (
+      python-pkgs: with python-pkgs; [
+        z3-solver
+        matplotlib
+        psutil
+        matplotlib
+        scipy
+      ]
+    ))
   ];
 }

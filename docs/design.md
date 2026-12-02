@@ -34,4 +34,5 @@ n = number of elements in set
 | insert | O(log n) | we simply do a O(log n) call to bst.insert in which we catch std::invalid_argument in the case the item already exists |
 | contains | O(log n) | we simply do a O(log n) call to bst.getNode to find a node in a BST |
 | remove | O(log n) | we simply call a O(log n) bst.remove to do a removal of a node regardless of the number of children it has |
+| min | O(log n) | we simply call 
 
