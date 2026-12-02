@@ -9,5 +9,6 @@ pkgs.mkShell {
     gcc
     gtest
 	valgrind
+	gf
   ];
 }

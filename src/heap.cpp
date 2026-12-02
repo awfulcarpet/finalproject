@@ -36,7 +36,7 @@ void Heap::insert(int item) {
 	arr[size++] = item;
 
 	int i = size - 1;
-	int *prev = new int(log(size) + 1);
+	int *prev = new int[(int)log(size)*2];
 	int previ = 0;
 	while (i != 0 && arr[parent(i)] > arr[i]) {
 		int tmp = arr[parent(i)];
@@ -55,6 +55,7 @@ void Heap::insert(int item) {
 			i = prev[previ];
 		}
 	}
+	delete[] prev;
 }
 
 bool Heap::contains(int item) {
@@ -119,7 +120,7 @@ void Heap::doubleArray() {
 		new_arr[i] = arr[i];
 	}
 
-	delete arr;
+	delete[] arr;
 	arr = new_arr;
 	cap = cap * 2;
 }

@@ -22,7 +22,5 @@ int bench(function<void()> f, int timeout) {
 		return -1;
 	}
 
-	cout << "took " << ret << "us" << endl;
-
-	return 0;
+	return ret;
 }

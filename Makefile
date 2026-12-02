@@ -2,7 +2,7 @@
 .SUFFIXES:
 
 WARNINGS = -Werror -Wall -Wextra -Wpedantic
-CXXFLAGS = -std=c++23 $(WARNINGS)
+CXXFLAGS = -std=c++23 $(WARNINGS) -ggdb
 LDLIBS = 
 INCLUDES = -I./include/
 TESTLDLIBS = -lgtest
