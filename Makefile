@@ -24,6 +24,11 @@ TESTS := \
 	$(OUTDIR)/tests/test_orderedset.o \
 	$(OUTDIR)/tests/test_priorityqueuebst.o \
 
+BENCH := \
+		 $(OUTDIR)/bench/benchmark.o \
+		 $(OUTDIR)/bench/main.o \
+
+
 all: test
 
 run: $(NAME)
@@ -37,6 +42,10 @@ $(OUTDIR)/tests/%.o: tests/%.cpp
 	@mkdir -p $(OUTDIR)/tests
 	$(CXX) -c $(CXXFLAGS) -o $@ $< $(INCLUDES)
 
+$(OUTDIR)/bench/%.o: bench/%.cpp
+	@mkdir -p $(OUTDIR)/bench
+	$(CXX) -c $(CXXFLAGS) -o $@ $< $(INCLUDES)
+
 $(NAME): $(OBJ)
 	$(CXX) -o ./$@ $^ $(LDLIBS)
 	strip ./$@
@@ -48,6 +57,11 @@ test: $(TESTS) $(OBJ)
 
 valgrind_tests: test
 	valgrind --leak-check=full ./test
+
+bench: $(OBJ) $(BENCH)
+	$(CXX) -o ./benchmark $^ $(LDLIBS) $(TESTLDLIBS)
+	strip ./benchmark
+	./benchmark
 
 clean:
 	rm -rf $(OUTDIR) $(NAME) test
