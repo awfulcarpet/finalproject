@@ -36,7 +36,7 @@ void Heap::insert(int item) {
 	arr[size++] = item;
 
 	int i = size - 1;
-	int *prev = new int[(int)log(size)*2];
+	int *prev = new int[(int)(log(size)*1.5)];
 	int previ = 0;
 	while (i != 0 && arr[parent(i)] > arr[i]) {
 		int tmp = arr[parent(i)];

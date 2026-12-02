@@ -183,6 +183,7 @@ int main() {
 
 	delete[] inputs;
 	// ordered set
+	cout << "Ordered Set Benchmarks" << endl;
 	int input_sizes2[] = {500, 1000, 5000, 10000};
 	int *inputs2 = generate(input_sizes2[3]);
 

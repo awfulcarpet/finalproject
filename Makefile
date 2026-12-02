@@ -2,7 +2,7 @@
 .SUFFIXES:
 
 WARNINGS = -Werror -Wall -Wextra -Wpedantic
-CXXFLAGS = -std=c++23 $(WARNINGS) -ggdb
+CXXFLAGS = -std=c++23 $(WARNINGS) -O2
 LDLIBS = 
 INCLUDES = -I./include/
 TESTLDLIBS = -lgtest
@@ -62,10 +62,13 @@ valgrind_tests: test
 bench: $(OBJ) $(BENCH)
 	$(CXX) -o ./benchmark $^ $(LDLIBS) $(TESTLDLIBS)
 	strip ./benchmark
-	./benchmark
+	rm -f bench.out
+	echo "GCC: v15.3.0" "CXXFLAGS: ${CXXFLAGS}" >> bench.out
+	echo "CPU: AMD Ryzen AI 5 340 w/ Radeon 840M" "RAM: 16Gb" >> bench.out
+	./benchmark | tee -a bench.out
 
 valgrind_bench: bench
 	valgrind --leak-check=full ./benchmark
 
 clean:
-	rm -rf $(OUTDIR) $(NAME) test
+	rm -rf $(OUTDIR) $(NAME) test bench.out
