@@ -1,3 +1,6 @@
+#ifndef PQBST_H
+#define PQBST_H
+
 #include <stdexcept>
 #include <iostream>
 #include <pq_on_bst.hpp>
@@ -31,3 +34,4 @@ int PQOnBST::extractMin() {
 int PQOnBST::size() const {
 	return bst.size();
 }
+#endif

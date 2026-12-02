@@ -1,3 +1,5 @@
+#ifndef BASE_H
+#define BASE_H
 class PriorityQueue {            // min-priority queue of ints
 public:
     virtual void insert(int key) = 0;
@@ -18,3 +20,4 @@ public:
     virtual int  size() const = 0;
     virtual ~OrderedSet() {};
 };
+#endif
