@@ -42,9 +42,10 @@ def p(t, t1, t2 = None):
     plt.grid(True, which = 'minor')
     plt.legend()
     plt.title("runtime vs n for " + t)
-    # plt.xscale('log', base=10)
-    # plt.yscale('log', base=10)
-    plt.gca().set_aspect('auto')
+    plt.xscale('log', base=10)
+    plt.yscale('log', base=10)
+    plt.axis('scaled')
+    # plt.gca().set_aspect('equal')
 
 
     plt.xlabel("n")

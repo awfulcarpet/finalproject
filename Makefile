@@ -68,7 +68,6 @@ bench: $(OBJ) $(BENCH)
 	echo "GCC: v15.3.0" "CXXFLAGS: ${CXXFLAGS}"
 	echo "CPU: AMD Ryzen AI 5 340 w/ Radeon 840M" "RAM: 16Gb"
 	./benchmark | tee -a bench.out
-	mv bench.out bench
 
 valgrind_bench: bench
 	valgrind --leak-check=full ./benchmark

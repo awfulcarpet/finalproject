@@ -7,7 +7,7 @@ using namespace std;
 
 
 int main() {
-	int input_sizes[] = {500, 1000, 5000, 10000};
+	int input_sizes[] = {500, 1000, 2000, 4000, 5000, 7500, 10000, 12500, 15000, 17500, 20000};
 
 	cout << "title,items,median time(ns)" << endl;
 	int *inputs = generate(input_sizes[3]);
