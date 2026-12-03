@@ -98,7 +98,7 @@ int benchmark_pqonbst_input_random(int *input, int s, bool v) {
 		auto f = [&]() {
 			p.insert(input[s - 1]);
 		};
-		int t = bench(f, 5);
+		int t = bench(f, 60);
 		if (t <= 0) {
 			if (v)
 				cout << "timeout" << endl;
@@ -128,7 +128,7 @@ int benchmark_pqonheap_input_extract(int *input, int s, bool v) {
 			p.insert(input[s - 2]);
 			p.extractMin();
 		};
-		int t = bench(f, 5);
+		int t = bench(f, 60);
 		if (t <= 0) {
 			if (v)
 				cout << "timeout" << endl;
@@ -155,7 +155,7 @@ int benchmark_pqonbst_input_extract(int *input, int s, bool v) {
 			p.insert(input[s - 2]);
 			p.extractMin();
 		};
-		int t = bench(f, 5);
+		int t = bench(f, 60);
 		if (t <= 0) {
 			if (v)
 				cout << "timeout" << endl;
