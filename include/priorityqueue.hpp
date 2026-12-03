@@ -3,10 +3,10 @@
 
 class PQOnHeap : public PriorityQueue {            // min-priority queue of ints
 public:
-    void insert(int key);
-    int  peekMin() const;
-    int  extractMin();
-    int  size() const;
+    void insert(int key) override;
+    int  peekMin() const override;
+    int  extractMin() override;
+    int  size() const override;
 private:
 	Heap heap;
 };
