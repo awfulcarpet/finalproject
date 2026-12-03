@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <benchmark.hpp>
 #include <heap.hpp>
 
 using namespace std;
@@ -111,4 +112,19 @@ TEST(test_heap_all, mega_list) {
 	EXPECT_EQ(h.pop(), 10000);
 	EXPECT_EQ(h.pop(), 100030);
 	EXPECT_THROW(h.pop(), std::out_of_range);
+}
+
+TEST(test_heap_all, giant) {
+	Heap h = Heap();
+	int *inputs = generate(30000);
+	for (int i = 0; i < 30000; i++) {
+		h.insert(inputs[i]);
+	}
+	int prev = 0;
+	prev = h.pop();
+	for (int i = 0; i < 30000 - 1; i++) {
+		int t = h.pop();
+		EXPECT_EQ(t > prev, true);
+	}
+	delete[] inputs;
 }

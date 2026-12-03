@@ -10,7 +10,7 @@ with open("bench.out", "r") as f:
     for row in d:
         title = row["title"]
         items = int(row["items"])
-        time = int(row["median time(us)"])
+        time = int(row["median time(ns)"])
         if title not in titles:
             titles.add(title)
             data[title] = {}
@@ -34,10 +34,10 @@ def p(t, t1, t2 = None):
             y2.append(v)
 
     x = np.array(x)
-    plt.loglog(x, y, label = t1)
+    plt.plot(x, y, label = t1)
     if t2 is not None:
         x2 = np.array(x2)
-        plt.loglog(x2, y2, label = t2)
+        plt.plot(x2, y2, label = t2)
 
     plt.grid(True, which = 'minor')
     plt.legend()
@@ -48,7 +48,7 @@ def p(t, t1, t2 = None):
 
 
     plt.xlabel("n")
-    plt.ylabel("runtime (us)")
+    plt.ylabel("runtime (ns)")
     plt.show()
 
 p("PQ mixed insert/extractMin", "PQOnBST mixed insert/extractMin",  "PQOnHeap mixed insert/extractMin")

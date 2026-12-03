@@ -23,10 +23,12 @@ TESTS := \
 	$(OUTDIR)/tests/test_bst.o \
 	$(OUTDIR)/tests/test_orderedset.o \
 	$(OUTDIR)/tests/test_priorityqueuebst.o \
+	$(OUTDIR)/bench/benchmark.o \
 
 BENCH := \
 		 $(OUTDIR)/bench/benchmark.o \
 		 $(OUTDIR)/bench/orderedset.o \
+		 $(OUTDIR)/bench/pq.o \
 		 $(OUTDIR)/bench/main.o \
 
 
@@ -63,9 +65,10 @@ bench: $(OBJ) $(BENCH)
 	$(CXX) -o ./benchmark $^ $(LDLIBS) $(TESTLDLIBS)
 	strip ./benchmark
 	rm -f bench.out
-	echo "GCC: v15.3.0" "CXXFLAGS: ${CXXFLAGS}" >> bench.out
-	echo "CPU: AMD Ryzen AI 5 340 w/ Radeon 840M" "RAM: 16Gb" >> bench.out
+	echo "GCC: v15.3.0" "CXXFLAGS: ${CXXFLAGS}"
+	echo "CPU: AMD Ryzen AI 5 340 w/ Radeon 840M" "RAM: 16Gb"
 	./benchmark | tee -a bench.out
+	mv bench.out bench
 
 valgrind_bench: bench
 	valgrind --leak-check=full ./benchmark
