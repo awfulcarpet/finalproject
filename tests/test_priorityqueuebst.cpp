@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <benchmark.hpp>
 #include <pq_on_bst.hpp>
 
 using namespace std;
@@ -66,4 +67,20 @@ TEST(test_pqbst_all, insert_extract__many) {
 	EXPECT_EQ(q.extractMin(), 9);
 	EXPECT_EQ(q.extractMin(), 20);
 	EXPECT_EQ(q.extractMin(), 30);
+}
+
+TEST(test_pqbst_all, mega) {
+	PQOnBST h = PQOnBST();
+	int n = 3000;
+	int *inputs = generate(n);
+	for (int i = 0; i < n; i++) {
+		h.insert(inputs[i]);
+	}
+	int prev = 0;
+	prev = h.extractMin();
+	for (int i = 0; i < n - 1; i++) {
+		int t = h.extractMin();
+		EXPECT_EQ(t > prev, true);
+	}
+	delete[] inputs;
 }
