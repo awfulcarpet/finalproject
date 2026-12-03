@@ -12,7 +12,7 @@ int bench(function<void()> f, int timeout) {
 			auto start = std::chrono::steady_clock::now();
 			f();
 			auto end = std::chrono::steady_clock::now();
-			ret = chrono::duration_cast<std::chrono::microseconds>(end - start).count();
+			ret = chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
 			c.notify_one();
 	});
 	t.detach();
@@ -40,7 +40,7 @@ int *generate(int n) {
 		input[i] = i;
 	}
 
-	srand(time(0));
+	srand(1796266371);
 	for (int i = 0; i < n * 30; i++) {
 		int i1 = rand() % n;
 		int i2 = rand() % n;

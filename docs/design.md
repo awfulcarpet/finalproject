@@ -8,25 +8,25 @@ n = number of elements in heap
 | Method | Time Complexity | Justification |
 | ------ | --------------- | ------------- |
 | peek   | O(1)            | Min heap stores elements as an array, the minimum element is the very first element array access is constant time |
-| insert | O(log n) / O(n) | In the case requiring an expansion of the array, we need to run a O(n) operation to copy the elements to a new array.  Otherwise, we only need to do log(n) comparisons/swaps as we traverse up the heap "tree" as almost each node has 2 elements. |
+| insert | O(log n) / O(n) | In the case requiring an expansion of the array, we need to run a O(n) operation to copy the elements to a new array.  Otherwise, we only need to do log(n) comparisons/swaps as we traverse up the heap "tree" as almost each node has 2 elements, as well as an additional log(n) comparisons/swaps in the case a duplicate element is added and the heap needs to be corrected|
 | contains | O(n)          | we must do a linear search as the array of the heap is only loosely sorted (which is not enough to run a binary search) and can't have a better search algorithm run on it |
 | pop    | O(log n)        | When removing, we must run minHeapify that runs a comparison on log n elements as we traverse down the heap tree |
 | get_size| O(1)           | getter method so it is already computed |
 
 ## Priority Queue Using Heap
 ### Invariant
-The invarient is that the items in the queue are in decreasing order of priority (in otherwords, the values of smallest to greatest)
+The invarient is that the items in the queue are in decreasing order of priority (in otherwords, the values of smallest to greatest).  Every element is popped in decreasing priority (increasing values)
 ### Operation Cost Table
 n = number of elements in priority queue
 | Method | Time Complexity | Mapping |
 | ------ | --------------- | ------- |
 | peekMin | O(1)           | we simply need to call heap.peek which is O(1) as the minimum value is at the start of the array in which access in constant time |
-| insert | O(n) | we simply call heap.insert which is a O(log n) operation unless we have to create and copy over the array when expanding it in which it is O(n). However, due to the constraint that we can't have duplicate values, we call a O(n) contains method to check for existance. |
+| insert | O(log n) / O(n) | we simply call heap.insert which is a O(log n) operation unless we have to create and copy over the internal array when expanding it in which it is O(n).|
 | extractMin | O(log n)   | we simply call heap.pop which is O(log n) |
 | size | O(1)  | we simply call heap.get_size which is a O(1) operation as it is stored internally |
 ## Ordered Set Using BST
 ### Invarient
-Every element is unique and is sorted (lowest to greatest)
+Every element is unique and is sorted (lowest to greatest in terms of BST leaf position, in which leftmost leaf is the lowest, rightmost leaf is highest)
 ### Operation Cost Table
 n = number of elements in set
 | Method | Time Complexity | Mapping |
