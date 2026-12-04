@@ -100,6 +100,20 @@ internal array reallocation, and a O(log n) time complexity without as we do 2 l
 For space complexity, we currently have O(n), as we allocate in the worst case n*2 + 1.5*log(n) amount
 of memory, n*2 for the internal array, and a temporary 1.5*log(n) element array for dealing with duplicate values.
 
+### PriorityQueue (BST)
+The PQOnBST class implements a PriorityQueue using a BST. Specifically, it still follows
+the invariant that each element that is extracted is the minimum value in the data structure.
+For the BST variant of the PriorityQueue, we also have the additional variant that the internal
+BST contains nodes that are recursively greater than each left child, and recursively smaller than the right child.
+For mapping the BST to the PriorityQueue, the insert method is implemented using simply a call to bst.insert, which is a O(log n) operation.
+For peekMin, we first get the root of the BST and perform a leftward traversal to the left most
+leaf in the BST to obtain the lowest value.
+For extractMin, we call the class's peekMin to obtain the minimum value and call bst.remove on this value.
+Although this could have been optimized if we did the search and deletion in the same
+traversal, as we only have a read-only copy of the BST, and can only modify it with the BST's methods,
+we are forced to traverse the BST twice: once for finding the minimum value, and once for traversing to the same position again
+to delete it.
+
 ## Shining and Failing of Each Structure
 For the BST based PQ, one real-world application where it might possibly be acceptable
 to use would be if the input data was extremely random, the BST was extremely balanced (such as by using a RBTree),
