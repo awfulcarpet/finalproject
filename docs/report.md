@@ -176,7 +176,8 @@ PQOnBST sorted insert,20000,548748
 As seen in the graph, we see that unexpectidly, the graph for the BST-based PQ performed with a roughly, O(n) time complexity, while still expectedly losing to the heap implementation.
 This can be explained by the fact that the fact that we inserted in sorted order meant that each new node in the BST was on the right child, forming a linked list, requiring O(n) operations to 
 insert a new element.  The difference between predictions and results arises from the fact that the assumption on the BST, the fact that it was balanced, was not met.
-In addition, we also see some resemblence of a O(n) operation between the spikes in the heap graph.  This can be explained by the fact that the prediction table doesn't account for the requirement
+One surprise is the fact that there are some spikes in the otherwise constant graph.
+We can see some resemblence of a O(n) operation between the spikes in the heap graph.  This can be explained by the fact that the prediction table doesn't account for the requirement
 to expand an array when it reaches capacity.  As such, we see that there are spikes in runtime in input sizes of magnitude 2.  Otherwise, we see that insertion for the Heap is constant time as it only
 takes one comparison to see that the heap invarient is not violated when inserting a new maximum element.
 We can also see that even before accounting for asymptotic analysis, that a BST has a very high constant factor in its operation.  This is likely accounted for by the fact that
@@ -295,8 +296,8 @@ We can see that in the graph, the the rough slope for is roughly 1/3, meaning we
 a runtime of n^(1/3), which is roughly similar to log(n).  As such, we can see that the time to search
 for a value was roughly log(n), which matches our prediction.  
 This makes sense as we expect that when our BST is roughly linear, it
-should perform searches with O(log n) time.  However, as n^1/3 grows still faster than log n asympottically,
-this can be accounted for by the fact that the BST is likely not perfectly balanced, but still
+should perform searches with O(log n) time.  However, as n^1/3 grows still faster than log n asympottically, which is surprising.
+This can likely be accounted for by the fact that the BST is likely not perfectly balanced, but still
 has some inefficiancies in some branches.
 
 
