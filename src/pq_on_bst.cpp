@@ -9,7 +9,7 @@ using namespace std;
 
 void PQOnBST::insert(int key) {
 	try {
-	bst.insert(key);
+		bst.insert(key);
 	} catch(invalid_argument &e){};
 }
 

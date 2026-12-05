@@ -3,6 +3,8 @@
 
 using namespace std;
 
+// we create a new thread so that we can throw away the thread in the case that it times out
+// in each thread, we call a timeing function that only times the execution time of the function
 int bench(function<void()> f, int timeout) {
 	// modified from https://stackoverflow.com/questions/40550730/how-to-implement-timeout-for-function-in-c	(void)f;
 	mutex m;
@@ -34,6 +36,7 @@ double med(int arr[], int len) {
 	return arr[len / 2];
 }
 
+// generates a distinct random array by randomly swapping values
 int *generate(int n) {
 	int *input = new int[n];
 	for (int i = 0; i < n; i++) {
