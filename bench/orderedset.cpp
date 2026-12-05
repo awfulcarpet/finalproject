@@ -20,7 +20,7 @@ int benchmark_orderedsetcontains(int *input, int s, bool v) {
 				p.contains(j);
 			}
 		};
-		int t = bench(f, 5);
+		int t = bench(f, 60);
 		if (t <= 0) {
 			if (v)
 				cout << "timeout" << endl;
@@ -47,7 +47,7 @@ int benchmark_orderedset_random_inserts(int *input, int s, bool v) {
 		auto f = [&]() {
 			p.insert(input[s - 1]);
 		};
-		int t = bench(f, 5);
+		int t = bench(f, 60);
 		if (t <= 0) {
 			if (v)
 				cout << "timeout" << endl;
@@ -74,7 +74,7 @@ int benchmark_orderedset_sorted_inserts(int s, bool v) {
 		auto f = [&]() {
 			p.insert(s - 1);
 		};
-		int t = bench(f, 5);
+		int t = bench(f, 60);
 		if (t <= 0) {
 			if (v)
 				cout << "timeout" << endl;
