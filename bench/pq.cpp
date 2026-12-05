@@ -1,6 +1,6 @@
 #include <bits/stdc++.h>
 #include <benchmark.hpp>
-#include <priorityqueue.hpp>
+#include <pq_on_heap.hpp>
 #include <pq_on_bst.hpp>
 
 using namespace std;
