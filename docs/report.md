@@ -148,6 +148,31 @@ All values of n are the number of elements already in the Priority Queue/Ordered
 The time for a single insert of the value n in
 a priority queue already containing n elements 0-n (exclusive).
 ![PriorityQueue Sorted Insert Time Complexity Graph](../public/pq_sorted.png)
+```
+title,items,median time(ns)
+PQOnHeap sorted insert,500,1502
+PQOnHeap sorted insert,1000,451
+PQOnHeap sorted insert,2000,441
+PQOnHeap sorted insert,4000,511
+PQOnHeap sorted insert,5000,531
+PQOnHeap sorted insert,7500,481
+PQOnHeap sorted insert,10000,420
+PQOnHeap sorted insert,12500,752
+PQOnHeap sorted insert,15000,411
+PQOnHeap sorted insert,17500,612
+PQOnHeap sorted insert,20000,331
+PQOnBST sorted insert,500,4047
+PQOnBST sorted insert,1000,19657
+PQOnBST sorted insert,2000,47038
+PQOnBST sorted insert,4000,93275
+PQOnBST sorted insert,5000,113964
+PQOnBST sorted insert,7500,203651
+PQOnBST sorted insert,10000,242444
+PQOnBST sorted insert,12500,315911
+PQOnBST sorted insert,15000,385191
+PQOnBST sorted insert,17500,450032
+PQOnBST sorted insert,20000,548748
+```
 As seen in the graph, we see that unexpectidly, the graph for the BST-based PQ performed with a roughly, O(n) time complexity, while still expectedly losing to the heap implementation.
 This can be explained by the fact that the fact that we inserted in sorted order meant that each new node in the BST was on the right child, forming a linked list, requiring O(n) operations to 
 insert a new element.  The difference between predictions and results arises from the fact that the assumption on the BST, the fact that it was balanced, was not met.
@@ -164,6 +189,31 @@ The time for a single insert of a distinct random value in
 a priority queue already containing n random elements. The elements are all shared between the n
 elements (For example, an input size of 30 and 50 will share the first 30 elements).
 ![PriorityQueue Random Insert Time Complexity Graph](../public/pq_random.png)
+```
+title,items,median time(ns)
+PQOnHeap random insert,500,3196
+PQOnHeap random insert,1000,441
+PQOnHeap random insert,2000,591
+PQOnHeap random insert,4000,1182
+PQOnHeap random insert,5000,731
+PQOnHeap random insert,7500,501
+PQOnHeap random insert,10000,521
+PQOnHeap random insert,12500,842
+PQOnHeap random insert,15000,921
+PQOnHeap random insert,17500,861
+PQOnHeap random insert,20000,972
+PQOnBST random insert,500,9477
+PQOnBST random insert,1000,21691
+PQOnBST random insert,2000,48321
+PQOnBST random insert,4000,92062
+PQOnBST random insert,5000,118332
+PQOnBST random insert,7500,199504
+PQOnBST random insert,10000,286707
+PQOnBST random insert,12500,320119
+PQOnBST random insert,15000,407834
+PQOnBST random insert,17500,480539
+PQOnBST random insert,20000,535513
+```
 We can see that we rolled a pretty bad seed / sequence of numbers, seeing that 
 the BST version shows a very linear graph, with a slope of 1, while the Heap version is somewhat constant (although it reaches a temporary point where
 it has a linear increase in runtime), as the slope is 1 at this point.  This makes somewhat sense
@@ -179,6 +229,31 @@ next element that is vastly greater/smaller than all the previous elements can c
 The time for 2 inserts and 2 contains calls alternatign when the priority queue has n elements was measured.
 The priorityqueue initially has n random elements already inserted.
 ![PriorityQueue Mixed Insert/ExtractMin Time Complexity Graph](../public/pq_mixed.png)
+```
+title,items,median time(ns)
+PQOnHeap mixed insert/extractMin,500,4799
+PQOnHeap mixed insert/extractMin,1000,932
+PQOnHeap mixed insert/extractMin,2000,791
+PQOnHeap mixed insert/extractMin,4000,802
+PQOnHeap mixed insert/extractMin,5000,822
+PQOnHeap mixed insert/extractMin,7500,782
+PQOnHeap mixed insert/extractMin,10000,2024
+PQOnHeap mixed insert/extractMin,12500,1923
+PQOnHeap mixed insert/extractMin,15000,881
+PQOnHeap mixed insert/extractMin,17500,2275
+PQOnHeap mixed insert/extractMin,20000,1763
+PQOnBST mixed insert/extractMin,500,3416
+PQOnBST mixed insert/extractMin,1000,3066
+PQOnBST mixed insert/extractMin,2000,2685
+PQOnBST mixed insert/extractMin,4000,2445
+PQOnBST mixed insert/extractMin,5000,18805
+PQOnBST mixed insert/extractMin,7500,19236
+PQOnBST mixed insert/extractMin,10000,33633
+PQOnBST mixed insert/extractMin,12500,32952
+PQOnBST mixed insert/extractMin,15000,28724
+PQOnBST mixed insert/extractMin,17500,26329
+PQOnBST mixed insert/extractMin,20000,26790
+```
 We can see that for the BST, we are generally logarithmically increasing, as the slope is significantly less than 1 and positive.  However, 
 One interesting quirk is that there is a large spike in runtime.  This could be caused by the fact that since we are timing the sum of all operations, one of the extractions for the BST
 required a very deep traversal down the tree the entire tree to not only find the element to delete,
@@ -187,10 +262,35 @@ For the Heap based priority queue, we see that we are roughly increasing logarit
 However, we see an interesting feature where we see a zigzag.  This can likely be explained by the fact that these occur at doubling sizes, 
 meaning that we require a resize and copy of our original array.
 
+
+### Overall Comparison Between Heap and BST based PQ
+Overall, due to the fact that a BST requires constant reading and writing in random
+places in memory, it is unable to make much use of a CPU/OS's caching, and has
+to constally require creating a syscall, which is much slower as it requires handling 
+computation to kernal space, compared to the heap's array which only requires a memory
+access in a contiguous chunk in memory, which are also aligned as well.  The only
+time where it experiences significant slowdows is when it experiences the need to expand the
+array, in which it has to do a very slow O(n) copy over of the data in the array.
+
 ### Workload of Contains in a OrderedSet
 The median time for searching the item n / 2
 with n random items mod n was measured.  
 ![OrderedSet Contains-Heavy Time Complexity Graph](../public/orderedset_contains.png)
+```
+title,items,median time(ns)
+OrderedSet Contains-heavy,250,1022
+OrderedSet Contains-heavy,500,811
+OrderedSet Contains-heavy,750,1553
+OrderedSet Contains-heavy,1000,1684
+OrderedSet Contains-heavy,1250,932
+OrderedSet Contains-heavy,2500,1503
+OrderedSet Contains-heavy,3750,1433
+OrderedSet Contains-heavy,5000,1653
+OrderedSet Contains-heavy,6250,1502
+OrderedSet Contains-heavy,7500,1503
+OrderedSet Contains-heavy,8750,1523
+OrderedSet Contains-heavy,10000,2174
+```
 We can see that in the graph, the the rough slope for is roughly 1/3, meaning we have
 a runtime of n^(1/3), which is roughly similar to log(n).  As such, we can see that the time to search
 for a value was roughly log(n), which matches our prediction.  
@@ -199,10 +299,26 @@ should perform searches with O(log n) time.  However, as n^1/3 grows still faste
 this can be accounted for by the fact that the BST is likely not perfectly balanced, but still
 has some inefficiancies in some branches.
 
+
 ### Workload of Sorted insert in a OrderedSet
 We measured the median to for inserting the value n-1
 into an orderedset with values 0 - n-1 (exclusive) already inserted in order)
 ![OrderedSet Sorted Insert Time Complexity Graph](../public/orderdset_sorted.png)
+```
+title,items,median time(ns)
+OrderedSet Sorted Insert,250,6161
+OrderedSet Sorted Insert,500,16421
+OrderedSet Sorted Insert,750,18424
+OrderedSet Sorted Insert,1000,27802
+OrderedSet Sorted Insert,1250,31730
+OrderedSet Sorted Insert,2500,52608
+OrderedSet Sorted Insert,3750,91612
+OrderedSet Sorted Insert,5000,124833
+OrderedSet Sorted Insert,6250,200706
+OrderedSet Sorted Insert,7500,187301
+OrderedSet Sorted Insert,8750,237014
+OrderedSet Sorted Insert,10000,286406
+```
 As we can see in the graph, we see a stright diagonal line in line with a slope of 1.  This
 does not match our prediction for our time complexity, which was O(log n).  However,
 this makes perfect sense as our time complexity is dependent on the BST being balanced,
