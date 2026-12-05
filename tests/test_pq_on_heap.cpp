@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 #include <benchmark.hpp>
-#include <priorityqueue.hpp>
+#include <pq_on_heap.hpp>
 
 using namespace std;
 

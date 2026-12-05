@@ -4,11 +4,13 @@
 - googletest (gtest)
 - gcc (c++23)
 ## Building
-Build tests
+Build and run tests
 ```make test```
-Run tests
-```./test```
-or
-```make run_tests```
 Check memory leaks
 ```make valgrind_tests```
+
+
+Build and run Benchmarks
+```make benchmark```
+Check memory leaks
+```make valgrind_bench```

@@ -14,7 +14,7 @@ OBJ := \
 	$(OUTDIR)/pq_on_bst.o \
 	$(OUTDIR)/bst.o \
 	$(OUTDIR)/orderedset_on_bst.o \
-	$(OUTDIR)/pq_on_bst.o \
+	$(OUTDIR)/pq_on_heap.o \
 
 TESTS := \
 	$(OUTDIR)/tests/main.o \
