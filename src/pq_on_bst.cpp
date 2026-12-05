@@ -13,6 +13,7 @@ void PQOnBST::insert(int key) {
 	} catch(invalid_argument &e){};
 }
 
+// throws out_of_range if empty
 int PQOnBST::peekMin() const {
 	if (size() <= 0)
 		throw out_of_range("no items in BST priorityqueue");
@@ -22,6 +23,7 @@ int PQOnBST::peekMin() const {
 	return n->val;
 }
 
+// throws out_of_range if empty
 int PQOnBST::extractMin() {
 	if (size() <= 0)
 		throw out_of_range("no items in BST priorityqueue");

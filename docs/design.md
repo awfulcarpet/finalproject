@@ -39,6 +39,18 @@ n = number of elements in priority queue
 | extractMin | O(log n)   | we simply call heap.pop which is O(log n) |
 | size | O(1)  | we simply call heap.get_size which is a O(1) operation as it is stored internally |
 
+## Priority Queue Using BST
+### Invariant
+The invarient is that the items in the queue are in decreasing order of priority (in otherwords, the values of smallest to greatest).  Every element is popped in decreasing priority (increasing values)
+### Operation Cost Table
+n = number of elements in priority queue
+| Method | Time Complexity | Mapping |
+| ------ | --------------- | ------- |
+| peekMin | O(log n)           | we call bst.getHead and traverse to the left most leaf|
+| insert | O(log n) | we simply call bst.insert and throw away any errors|
+| extractMin | O(log n)   | we call the peekMin method and call bst.remove on that value|
+| size | O(1)  | we simply call bst.size|
+
 ## Ordered Set Using BST
 ### Invarient
 Every element is unique and is sorted (lowest to greatest in terms of BST leaf position, in which leftmost leaf is the lowest, rightmost leaf is highest)

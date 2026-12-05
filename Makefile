@@ -11,18 +11,18 @@ NAME = final
 OUTDIR = .build
 OBJ := \
 	$(OUTDIR)/heap.o \
-	$(OUTDIR)/priorityqueue.o \
+	$(OUTDIR)/pq_on_bst.o \
 	$(OUTDIR)/bst.o \
-	$(OUTDIR)/orderedset.o \
+	$(OUTDIR)/orderedset_on_bst.o \
 	$(OUTDIR)/pq_on_bst.o \
 
 TESTS := \
 	$(OUTDIR)/tests/main.o \
 	$(OUTDIR)/tests/test_heap.o \
-	$(OUTDIR)/tests/test_priorityqueue.o \
+	$(OUTDIR)/tests/test_pq_on_heap.o \
 	$(OUTDIR)/tests/test_bst.o \
 	$(OUTDIR)/tests/test_orderedset.o \
-	$(OUTDIR)/tests/test_priorityqueuebst.o \
+	$(OUTDIR)/tests/test_pq_on_bst.o \
 	$(OUTDIR)/bench/benchmark.o \
 
 BENCH := \

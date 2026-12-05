@@ -22,6 +22,7 @@ int Heap::right(int i) {
 	return i * 2 + 2;
 }
 
+// throws out_of_range if the heap is empty
 int Heap::peek() const {
 	if (size <= 0)
 		throw std::out_of_range("no items in heap");
@@ -36,6 +37,8 @@ void Heap::insert(int item) {
 	arr[size++] = item;
 
 	int i = size - 1;
+	// a simple log(size) does not work here because of float accuracy not really aligning
+	// well with integer casting.  Tested size to not segfault
 	int *prev = new int[(int)(log(size)*1.5)];
 	int previ = 0;
 	while (i != 0 && arr[parent(i)] > arr[i]) {
@@ -46,6 +49,7 @@ void Heap::insert(int item) {
 		i = parent(i);
 	}
 
+	// reverse swap operations if a duplicate was detected to fix the heap
 	if (arr[parent(i)] == arr[i] && i != 0) {
 		size--;
 		for (; --previ >= 0; ) {
@@ -66,6 +70,7 @@ bool Heap::contains(int item) {
 	return false;
 }
 
+// throws out_of_range if heap is empty
 int Heap::pop() {
 	if (size <= 0)
 		throw std::out_of_range("no items in heap");
