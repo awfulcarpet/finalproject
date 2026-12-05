@@ -179,6 +179,13 @@ next element that is vastly greater/smaller than all the previous elements can c
 The time for 2 inserts and 2 contains calls alternatign when the priority queue has n elements was measured.
 The priorityqueue initially has n random elements already inserted.
 ![PriorityQueue Mixed Insert/ExtractMin Time Complexity Graph](../public/pq_mixed.png)
+We can see that for the BST, we are generally logarithmically increasing, as the slope is significantly less than 1 and positive.  However, 
+One interesting quirk is that there is a large spike in runtime.  This could be caused by the fact that since we are timing the sum of all operations, one of the extractions for the BST
+required a very deep traversal down the tree the entire tree to not only find the element to delete,
+but to find the element to replace the element in the tree with.
+For the Heap based priority queue, we see that we are roughly increasing logarithmically, as we see the slope of our runtime is significantly less than 1.
+However, we see an interesting feature where we see a zigzag.  This can likely be explained by the fact that these occur at doubling sizes, 
+meaning that we require a resize and copy of our original array.
 
 ### Workload of Contains in a OrderedSet
 The median time for searching the item n / 2
@@ -237,4 +244,5 @@ such that the size of the PQ was a power of 2.  As such, if we initially allocat
 initial capacity, it would likely make the heap based PQ perform even better than the BST.
 
 In addition, all benchmarks should be taken with a grain of salt as computer hardware, cpu architecture, compiler optimizations,
-memory mapping, cpu performance profile, and so many other factors may affect runtime
+memory mapping, cpu performance profile, and so many other factors may affect runtime.  In addition, timing was only done for the 
+function itself, and as such can not account for differences caused by memory access for the random input benchmarks, differences in stack allocations for function calls, etc.
