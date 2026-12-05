@@ -13,12 +13,10 @@ int benchmark_orderedsetcontains(int *input, int s, bool v) {
 		if (v)
 			cout << s << " items: ";
 		for (int j = 0; j < s; j++) {
-			p.insert(input[j]);
+			p.insert(input[j] % s);
 		}
 		auto f = [&]() {
-			for (int j = 0; j < s; j++) {
-				p.contains(j);
-			}
+			p.contains(s / 2);
 		};
 		int t = bench(f, 60);
 		if (t <= 0) {

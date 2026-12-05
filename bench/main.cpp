@@ -44,7 +44,7 @@ int main() {
 	}
 
 	// ordered set
-	int input_sizes2[] = {500, 1000, 5000, 10000};
+	int input_sizes2[] = {250, 500, 750, 1000, 1250, 2500, 3750, 5000, 6250, 7500, 8750, 10000};
 	int *inputs2 = generate(input_sizes2[3]);
 
 	for (int s : input_sizes2) {

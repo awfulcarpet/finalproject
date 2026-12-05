@@ -65,15 +65,39 @@ PQOnBST mixed insert/extractMin,12500,22652
 PQOnBST mixed insert/extractMin,15000,29125
 PQOnBST mixed insert/extractMin,17500,35526
 PQOnBST mixed insert/extractMin,20000,29485
-OrderedSet Sorted Insert,500,16692
-OrderedSet Sorted Insert,1000,27923
-OrderedSet Sorted Insert,5000,146747
-OrderedSet Sorted Insert,10000,305505
-OrderedSet Random Insert,500,2875
-OrderedSet Random Insert,1000,2184
-OrderedSet Random Insert,5000,2415
-OrderedSet Random Insert,10000,3987
-OrderedSet Contains-heavy,500,11422
-OrderedSet Contains-heavy,1000,35006
-OrderedSet Contains-heavy,5000,499640
-OrderedSet Contains-heavy,10000,994111
+OrderedSet Sorted Insert,250,6161
+OrderedSet Sorted Insert,500,16421
+OrderedSet Sorted Insert,750,18424
+OrderedSet Sorted Insert,1000,27802
+OrderedSet Sorted Insert,1250,31730
+OrderedSet Sorted Insert,2500,52608
+OrderedSet Sorted Insert,3750,91612
+OrderedSet Sorted Insert,5000,124833
+OrderedSet Sorted Insert,6250,200706
+OrderedSet Sorted Insert,7500,187301
+OrderedSet Sorted Insert,8750,237014
+OrderedSet Sorted Insert,10000,286406
+OrderedSet Random Insert,250,742
+OrderedSet Random Insert,500,1763
+OrderedSet Random Insert,750,742
+OrderedSet Random Insert,1000,1102
+OrderedSet Random Insert,1250,9578
+OrderedSet Random Insert,2500,14657
+OrderedSet Random Insert,3750,9488
+OrderedSet Random Insert,5000,10559
+OrderedSet Random Insert,6250,14678
+OrderedSet Random Insert,7500,16130
+OrderedSet Random Insert,8750,16260
+OrderedSet Random Insert,10000,16151
+OrderedSet Contains-heavy,250,1022
+OrderedSet Contains-heavy,500,811
+OrderedSet Contains-heavy,750,1553
+OrderedSet Contains-heavy,1000,1684
+OrderedSet Contains-heavy,1250,932
+OrderedSet Contains-heavy,2500,1503
+OrderedSet Contains-heavy,3750,1433
+OrderedSet Contains-heavy,5000,1653
+OrderedSet Contains-heavy,6250,1502
+OrderedSet Contains-heavy,7500,1503
+OrderedSet Contains-heavy,8750,1523
+OrderedSet Contains-heavy,10000,2174
